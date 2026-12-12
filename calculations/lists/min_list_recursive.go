@@ -5,7 +5,19 @@ package lists
 // ZUSATZBEDINGUNG: Diese Funktion darf keine Schleife verwenden.
 func MinListRecursive(nums []int) int {
 	// TODO
-	return 0
+	if len(nums) == 0 {
+		return 0
+	}
+	currentNumber := nums[0]
+	nums = nums[1:len(nums)]
+	nextNumber := MinListRecursive(nums)
+	if nextNumber == 0 {
+		return currentNumber
+	} else if nextNumber < currentNumber {
+		return nextNumber
+	} else {
+		return currentNumber
+	}
 }
 
 // REMARKS

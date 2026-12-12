@@ -4,5 +4,16 @@ package lists
 // Wenn die Liste leer ist, wird 0 zurückgegeben.
 func MinList(nums []int) int {
 	// TODO
-	return 0
+	if len(nums) == 0 {
+		return 0
+	}
+	i := 0
+	currentNumber := nums[0]
+	for range len(nums) {
+		if currentNumber > nums[i] {
+			currentNumber = nums[i]
+		}
+		i += 1
+	}
+	return currentNumber
 }
